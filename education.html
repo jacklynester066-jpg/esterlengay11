@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic &amp; Leadership Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', Arial, sans-serif;
+  background-color: #fcf7f4;
+  color: #5c3a21;
+}
+
+/* Top Navigation Bar (W3Schools style) */
+.topnav {
+  overflow: hidden;
+  background-color: #f4e2d3;
+  border-bottom: 1px solid #e6cbb8;
+  padding: 12px 24px;
+}
+
+.topnav a {
+  float: left;
+  display: block;
+  color: #b07450;
+  text-align: center;
+  padding: 10px 14px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.topnav a.brand {
+  color: #4a2e1b;
+  letter-spacing: 2px;
+  margin-right: 16px;
+}
+
+.topnav a:hover {
+  color: #4a2e1b;
+}
+
+.topnav a.active {
+  color: #4a2e1b;
+  border-bottom: 2px solid #b57c5e;
+}
+
+.topnav-right {
+  float: right;
+}
+
+/* Main Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 36px 16px 48px 16px;
+}
+
+.sub-header {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9e7356;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 24px 0;
+  color: #4a2e1b;
+}
+
+/* Timeline Cards */
+.card {
+  background-color: #f6e7dc;
+  border: 1px solid #e6cbb8;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.card-left {
+  float: left;
+  width: 72%;
+}
+
+.card-right {
+  float: right;
+  width: 25%;
+  text-align: right;
+}
+
+.num {
+  font-size: 24px;
+  font-weight: 700;
+  color: #a66e4e;
+  margin-bottom: 4px;
+}
+
+.level {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.school {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6e4a32;
+}
+
+.detail {
+  font-size: 12px;
+  color: #8c664d;
+  margin-top: 3px;
+}
+
+.year-badge {
+  display: inline-block;
+  background-color: #e6cbb8;
+  color: #5c3a21;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.school-img {
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  background-color: #ffffff;
+  display: block;
+  margin-left: auto;
+}
+
+/* Quote & Two-Column Section */
+.quote-box {
+  text-align: center;
+  margin: 32px 0 22px 0;
+}
+
+.quote-pill {
+  display: inline-block;
+  background-color: #ffffff;
+  border: 1px solid #d9b8a3;
+  border-radius: 25px;
+  padding: 10px 24px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+}
+
+.row {
+  margin: 0 -10px;
+}
+
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.col {
+  float: left;
+  width: 50%;
+  padding: 0 10px;
+  margin-bottom: 20px;
+}
+
+.box {
+  background-color: #fffaf7;
+  border: 1px solid #c99e84;
+  border-radius: 18px;
+  padding: 24px 18px 18px 18px;
+  min-height: 310px;
+}
+
+.box-title {
+  background-color: #b57c5e;
+  color: #ffffff;
+  text-align: center;
+  padding: 7px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 auto 18px auto;
+  max-width: 240px;
+}
+
+.list-item {
+  background-color: #f7e3da;
+  border-radius: 20px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge-num {
+  display: inline-block;
+  background-color: #b57c5e;
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 11px;
+  margin-right: 8px;
+}
+
+.achievement-box {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.stpm-box {
+  display: inline-block;
+  background-color: #f7e3da;
+  color: #4a2e1b;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 10px 28px;
+  border-radius: 14px;
+  margin: 10px 0 16px 0;
+}
+
+.milestone {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: #6e4a32;
+}
+
+/* Page Buttons */
+.nav-buttons {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 11px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 6px;
+}
+
+.btn-back {
+  background-color: #e6cbb8;
+  color: #5c3a21;
+}
+
+.btn-next {
+  background-color: #b57c5e;
+  color: #ffffff;
+}
+
+/* Clock & Footer */
+.clock-box {
+  text-align: center;
+  margin: 24px 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+footer {
+  background-color: #f4e2d3;
+  border-top: 1px solid #e6cbb8;
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Responsive (W3Schools breakpoint) */
+@media screen and (max-width: 700px) {
+  .topnav a, .topnav-right {
+    float: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .card-left, .card-right, .col {
+    float: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .card-right {
+    margin-top: 12px;
+  }
+
+  .school-img {
+    margin-left: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="hiSasha.html" class="brand">MY LITTLE WORLD &#9825;</a>
+  <div class="topnav-right">
+    <a href="hiSasha.html">HOME</a>
+    <a href="profile.html">PROFILE</a>
+    <a href="education.html" class="active">EDUCATION</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="contact.html">CONTACT</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sub-header">Academic Background</div>
+  <h1>Where My Story Began</h1>
+
+  <div class="card">
+    <div class="card-left">
+      <div class="num">01</div>
+      <div class="level">Primary School</div>
+      <div class="school">SK Cardinal Vaughan Song</div>
+    </div>
+    <div class="card-right">
+      <span class="year-badge">2013 - 2017</span>
+      <img src="skcvs.png" alt="SK Cardinal Vaughan" class="school-img">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-left">
+      <div class="num">02</div>
+      <div class="level">Secondary School</div>
+      <div class="school">SMK Song No. 2</div>
+    </div>
+    <div class="card-right">
+      <span class="year-badge">2018 - 2022/2023</span>
+      <img src="7302.jpg" alt="SMK Song No. 2" class="school-img">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-left">
+      <div class="num">03</div>
+      <div class="level">Pre-University</div>
+      <div class="school">SMK Song (STPM)</div>
+    </div>
+    <div class="card-right">
+      <span class="year-badge">2023 - 2024</span>
+      <img src="smks.jpg" alt="SMK Song STPM" class="school-img">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-left">
+      <div class="num">04</div>
+      <div class="level">University</div>
+      <div class="school">i-CATS University College</div>
+      <div class="detail">Kuching, Sarawak</div>
+      <div class="detail">Bachelor of Science (Honours) in Agrotechnology</div>
+    </div>
+    <div class="card-right">
+      <span class="year-badge">2026 - Current</span>
+      <img src="icats.jpg" alt="i-CATS University" class="school-img">
+    </div>
+  </div>
+
+  <div class="quote-box">
+    <div class="quote-pill">Every experience is a step towards my dreams &#9825;</div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <div class="box-title">Leadership &amp; Involvement</div>
+        <div class="list-item"><span class="badge-num">01</span>Marching Competition</div>
+        <div class="list-item"><span class="badge-num">02</span>Textbook Loan Scheme (SPBT) Prefect</div>
+        <div class="list-item"><span class="badge-num">03</span>School Netball Team Representative</div>
+        <div class="list-item"><span class="badge-num">04</span>School Volleyball Team Representative</div>
+        <div class="list-item"><span class="badge-num">05</span>School Athletics Representative (MSSB)</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="box">
+        <div class="box-title">Academic Achievements</div>
+        <div class="achievement-box">
+          <div style="font-size: 32px; margin-bottom: 10px;">&#127942;</div>
+          <div style="font-size: 14px; font-weight: 700;">Successfully Completed</div>
+          <div class="stpm-box">STPM</div>
+          <div class="milestone">&#10022;<br>A milestone in my education journey &#9825;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <a href="profile.html" class="btn btn-back">&larr; Back</a>
+    <a href="gallery.html" class="btn btn-next">Next &rarr;</a>
+  </div>
+</div>
+
+<div class="clock-box">
+  <span id="live-clock"></span>
+</div>
+
+<footer>
+  <p>&copy; 2026 Sasha's Personal Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+function updateClock() {
+  var now = new Date();
+  var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var dayName = days[now.getDay()];
+  var monthName = months[now.getMonth()];
+  var date = String(now.getDate()).padStart(2, "0");
+  var year = now.getFullYear();
+  var hours = String(now.getHours()).padStart(2, "0");
+  var minutes = String(now.getMinutes()).padStart(2, "0");
+  var seconds = String(now.getSeconds()).padStart(2, "0");
+
+  document.getElementById("live-clock").innerHTML =
+    dayName + " " + monthName + " " + date + " " + year + " " + hours + ":" + minutes + ":" + seconds;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

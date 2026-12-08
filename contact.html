@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - My Little World</title>
+<link rel="icon" type="image/png" href="cherry.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap');
+
+  body {
+    background-color: #fcf7f4;
+    font-family: 'Quicksand', sans-serif;
+    color: #5c3a21;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* --- NAVIGATION BAR --- */
+  .navbar {
+    background-color: #f4e2d3;
+    border-bottom: 1px solid #e6cbb8;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a2e1b;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #b07450;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #4a2e1b;
+  }
+
+  .main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+    flex: 1;
+  }
+
+  .contact-container {
+    background-color: #fdf6f2;
+    border: 1px solid #ebd5c8;
+    border-radius: 25px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(92, 58, 33, 0.03);
+  }
+
+  .contact-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4a2e1b;
+    margin: 0 0 5px 0;
+  }
+
+  .contact-subtitle {
+    font-size: 14px;
+    color: #9e7356;
+    margin-bottom: 30px;
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .contact-card {
+    display: block;
+    text-decoration: none;
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 18px;
+    padding: 25px 15px;
+    box-shadow: 0 4px 10px rgba(92, 58, 33, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    word-break: break-word;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(92, 58, 33, 0.12);
+    background-color: #f0dccd;
+  }
+
+  .contact-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #4a2e1b;
+  }
+
+  .contact-card p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #9e7356;
+  }
+
+  .page-nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0 20px 0;
+  }
+
+  .btn-nav {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-nav:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  .btn-back {
+    background-color: #e6cbb8;
+    color: #5c3a21;
+  }
+
+  .btn-next {
+    background-color: #b57c5e;
+    color: #ffffff;
+  }
+
+  /* --- FOOTER --- */
+  .footer {
+    background-color: #f4e2d3;
+    border-top: 1px solid #e6cbb8;
+    padding: 20px 15px;
+    text-align: center;
+    color: #5c3a21;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 16px 20px;
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .nav-links {
+      justify-content: center;
+      gap: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">MY LITTLE WORLD ♡</a>
+  <ul class="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="profile.html">PROFILE</a></li>
+    <li><a href="education.html">EDUCATION</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="contact.html" class="active">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="main-wrapper">
+  <div class="contact-container">
+    <h1 class="contact-title">Get To Know Me ♡</h1>
+    <p class="contact-subtitle">Tap any card below to connect with me</p>
+
+    <div class="contact-cards">
+      <a href="mailto:sandasasha5@gmail.com" class="contact-card">
+        <h3>Email</h3>
+        <p>sandasasha5@gmail.com</p>
+      </a>
+
+      <a href="https://www.instagram.com/werkk.sksk?lqvp=MWNlbmticDV6dmJpOQ==" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <h3>Instagram</h3>
+        <p>@werkk.sksk</p>
+      </a>
+
+      <a href="https://www.tiktok.com/@werkk.sksk?_r=1&_t=ZS-9C22gg8KwCY" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <h3>TikTok</h3>
+        <p>@werkk.sksk</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- BUTANG CONTACT: BACK KE GALLERY, NEXT KE HOME -->
+  <div class="page-nav-buttons">
+    <a href="gallery.html" class="btn-nav btn-back">&larr; Back</a>
+    <a href="index.html" class="btn-nav btn-next">Next &rarr;</a>
+  </div>
+</div>
+
+<div style="text-align: center; margin: 10px 0 20px 0;">
+  <span id="live-clock" style="color: #5c3a21; font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700;"></span>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  &copy; 2026 Sasha’s Personal Website. All Rights Reserved.
+</footer>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    
+    const dayName = days[now.getDay()];
+    const monthName = months[now.getMonth()];
+    const date = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    document.getElementById('live-clock').textContent = `${dayName} ${monthName} ${date} ${year} ${hours}:${minutes}:${seconds}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

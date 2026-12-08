@@ -1,0 +1,464 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - My Little World</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Caveat:wght@600&display=swap');
+
+  body {
+    background-color: #fcf7f4;
+    font-family: 'Quicksand', sans-serif;
+    color: #5c3a21;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* --- NAVIGATION BAR --- */
+  .navbar {
+    background-color: #f4e2d3;
+    border-bottom: 1px solid #e6cbb8;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a2e1b;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #b07450;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #4a2e1b;
+  }
+
+  .main-wrapper {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+
+  .gallery-container {
+    background-color: #fdf6f2;
+    border: 1px solid #ebd5c8;
+    border-radius: 25px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(92, 58, 33, 0.03);
+  }
+
+  .gallery-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4a2e1b;
+    margin: 0 0 5px 0;
+  }
+
+  .gallery-subtitle {
+    font-size: 14px;
+    color: #9e7356;
+    margin-bottom: 30px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .photo-card {
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(92, 58, 33, 0.04);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(92, 58, 33, 0.12);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+
+  /* --- MOVING MEMORIES SECTION --- */
+  .moving-memories-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #ebd5c8;
+  }
+
+  .moving-memories-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5c3a21;
+    margin: 0 0 22px 0;
+    text-align: center;
+  }
+
+  .video-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .video-box {
+    background-color: #f6e7dc;
+    border: 1px solid #e6cbb8;
+    border-radius: 18px;
+    min-height: 210px;
+    padding: 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(92, 58, 33, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  .video-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(92, 58, 33, 0.12);
+    background-color: #f2dfd2;
+  }
+
+  .video-box video {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: #4a2e1b;
+    display: block;
+  }
+
+  .video-play-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #9e7356;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1;
+    padding-left: 2px;
+    box-sizing: border-box;
+  }
+
+  .video-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7c5840;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(45, 28, 16, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .lightbox-img,
+  .lightbox-video {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 18px;
+    border: 4px solid #fffaf7;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    background-color: #2d1c10;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: #fffaf7;
+    font-size: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .close-btn:hover {
+    color: #e6cbb8;
+  }
+
+  .page-nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0 20px 0;
+    flex-wrap: wrap;
+  }
+
+  .btn-nav {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-nav:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+
+  .btn-back {
+    background-color: #e6cbb8;
+    color: #5c3a21;
+  }
+
+  .btn-next {
+    background-color: #b57c5e;
+    color: #ffffff;
+  }
+
+  /* --- FOOTER --- */
+  .site-footer {
+    display: block;
+    width: 100%;
+    background-color: #f4e2d3;
+    border-top: 1px solid #e6cbb8;
+    padding: 22px 15px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .site-footer p {
+    margin: 0;
+    color: #5c3a21;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 16px 20px;
+      gap: 12px;
+      flex-direction: column;
+    }
+
+    .nav-links {
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .video-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+  <a href="hiSasha.html" class="nav-brand">MY LITTLE WORLD ♡</a>
+  <ul class="nav-links">
+    <li><a href="hiSasha.html">HOME</a></li>
+    <li><a href="profile.html">PROFILE</a></li>
+    <li><a href="education.html">EDUCATION</a></li>
+    <li><a href="gallery.html" class="active">GALLERY</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<div class="main-wrapper">
+  <div class="gallery-container">
+    <h1 class="gallery-title">My Little Gallery ♡</h1>
+    <p class="gallery-subtitle">Little moments captured along the way</p>
+
+    <div class="gallery-grid">
+      <div class="photo-card" onclick="openPhotoLightbox('sasha00.jpeg')">
+        <img src="sasha00.jpeg" alt="Gallery Photo 1">
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha01.jpeg')">
+        <img src="sasha01.jpeg" alt="Gallery Photo 2">
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha4.jpeg')">
+        <img src="sasha4.jpeg" alt="Gallery Photo 3">
+        <p class="gallery-subtitle">Favourite place when free time</p>
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha10.jpeg')">
+        <img src="sasha10.jpeg" alt="Gallery Photo 4">
+        <p class="gallery-subtitle">Hiking</p>
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha3.jpeg')">
+        <img src="sasha3.jpeg" alt="Gallery Photo 5">
+        <p class="gallery-subtitle">Jogging</p>
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha02.jpg')">
+        <img src="sasha02.jpg" alt="Gallery Photo 6">
+        <p class="gallery-subtitle">School activities</p>
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha03.jpg')">
+        <img src="sasha03.jpg" alt="Gallery Photo 7">
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha04.jpg')">
+        <img src="sasha04.jpg" alt="Gallery Photo 8">
+      </div>
+      <div class="photo-card" onclick="openPhotoLightbox('sasha05.jpg')">
+        <img src="sasha05.jpg" alt="Gallery Photo 9">
+      </div>
+    </div>
+
+    <!-- MOVING MEMORIES -->
+    <section class="moving-memories-section">
+      <h2 class="moving-memories-title">♡ Moving Memories ♡</h2>
+      <div class="video-cards-grid">
+        <div class="video-box" onclick="openVideoLightbox('badminton.mp4')">
+          <video src="badminton.mp4" preload="metadata" muted playsinline></video>
+          <span class="video-label">
+            <span class="video-play-icon">&#9654;</span> Video 1
+          </span>
+        </div>
+        <div class="video-box" onclick="openVideoLightbox('santai.mp4')">
+          <video src="santai.mp4" preload="metadata" muted playsinline></video>
+          <span class="video-label">
+            <span class="video-play-icon">&#9654;</span> Video 2
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BUTANG BACK & NEXT -->
+  <div class="page-nav-buttons">
+    <a href="education.html" class="btn-nav btn-back">&larr; Back</a>
+    <a href="contact.html" class="btn-nav btn-next">Next &rarr;</a>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <span class="close-btn" onclick="closeLightbox(event)">&times;</span>
+  <img id="lightboxImg" class="lightbox-img" src="" alt="Preview" style="display: none;">
+  <video id="lightboxVideo" class="lightbox-video" src="" controls playsinline style="display: none;"></video>
+</div>
+
+<!-- LIVE DATE AND TIME -->
+<div style="text-align: center; margin: 30px 0 20px 0;">
+  <span id="live-clock" style="color: #5c3a21; font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 700;"></span>
+</div>
+
+<!-- FOOTER -->
+<footer id="site-footer" class="site-footer">
+  <p>&copy; 2026 Sasha's Personal Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxVideo = document.getElementById('lightboxVideo');
+
+  function openPhotoLightbox(src) {
+    if (!src) return;
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.style.display = 'none';
+
+    lightboxImg.src = src;
+    lightboxImg.style.display = 'block';
+    lightbox.style.display = 'flex';
+  }
+
+  function openVideoLightbox(src) {
+    if (!src) return;
+    lightboxImg.removeAttribute('src');
+    lightboxImg.style.display = 'none';
+
+    lightboxVideo.src = src;
+    lightboxVideo.style.display = 'block';
+    lightbox.style.display = 'flex';
+    lightboxVideo.play().catch(() => {});
+  }
+
+  function closeLightbox(event) {
+    if (event.target === lightbox || event.target.classList.contains('close-btn')) {
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+      lightboxVideo.style.display = 'none';
+
+      lightboxImg.removeAttribute('src');
+      lightboxImg.style.display = 'none';
+      lightbox.style.display = 'none';
+    }
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const dayName = days[now.getDay()];
+    const monthName = months[now.getMonth()];
+    const date = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+
+    document.getElementById('live-clock').textContent = `${dayName} ${monthName} ${date} ${year} ${hours}:${minutes}:${seconds}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>           
